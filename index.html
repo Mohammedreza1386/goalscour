@@ -1255,9 +1255,19 @@ player.appearancesBase = manualAppearances === null
   : manualAppearances - getAutomaticAppearances(editId);
 
 player.appearancesOverride = null;
-    player.rightFootGoalsOverride = manualRight;
+    const currentBreakdown = getStats(editId);
+
+player.rightFootGoalsOverride = manualRight;
+player.rightFootGoalsSnapshot =
+  manualRight === null ? null : currentBreakdown.automaticRightFootGoals;
+
 player.leftFootGoalsOverride = manualLeft;
+player.leftFootGoalsSnapshot =
+  manualLeft === null ? null : currentBreakdown.automaticLeftFootGoals;
+
 player.headedGoalsOverride = manualHeaded;
+player.headedGoalsSnapshot =
+  manualHeaded === null ? null : currentBreakdown.automaticHeadedGoals;
     if (selectedPhoto) {
       player.photo = selectedPhoto;
     }
