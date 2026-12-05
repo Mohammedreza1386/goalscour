@@ -615,6 +615,20 @@ appearances_override:
   item.appearancesOverride === ""
     ? null
     : Number(item.appearancesOverride),
+          right_foot_goals_override:
+  item.rightFootGoalsOverride == null || item.rightFootGoalsOverride === ""
+    ? null
+    : Number(item.rightFootGoalsOverride),
+
+left_foot_goals_override:
+  item.leftFootGoalsOverride == null || item.leftFootGoalsOverride === ""
+    ? null
+    : Number(item.leftFootGoalsOverride),
+
+headed_goals_override:
+  item.headedGoalsOverride == null || item.headedGoalsOverride === ""
+    ? null
+    : Number(item.headedGoalsOverride),
           photo: item.photo || "",
           updated_at: new Date().toISOString()
         }))
