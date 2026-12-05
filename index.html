@@ -1228,6 +1228,9 @@ player.appearancesBase = manualAppearances === null
   : manualAppearances - getAutomaticAppearances(editId);
 
 player.appearancesOverride = null;
+    player.rightFootGoalsOverride = manualRight;
+player.leftFootGoalsOverride = manualLeft;
+player.headedGoalsOverride = manualHeaded;
     if (selectedPhoto) {
       player.photo = selectedPhoto;
     }
