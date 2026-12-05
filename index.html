@@ -1280,8 +1280,13 @@ player.headedGoalsSnapshot =
   appearancesBase: manualAppearances,
 appearancesOverride: null,
       rightFootGoalsOverride: manualRight,
+rightFootGoalsSnapshot: manualRight === null ? null : 0,
+
 leftFootGoalsOverride: manualLeft,
+leftFootGoalsSnapshot: manualLeft === null ? null : 0,
+
 headedGoalsOverride: manualHeaded,
+headedGoalsSnapshot: manualHeaded === null ? null : 0,
   photo: selectedPhoto || ""
 });
   }
