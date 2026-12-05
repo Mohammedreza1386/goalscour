@@ -918,15 +918,33 @@ const player = players.find(
   p => String(p.id) === String(playerId)
 );
   if (player?.rightFootGoalsOverride != null) {
-  totalRightFootGoals = num(player.rightFootGoalsOverride);
+  if (player.rightFootGoalsSnapshot == null) {
+    player.rightFootGoalsSnapshot = totalRightFootGoals;
+  } else {
+    totalRightFootGoals =
+      num(player.rightFootGoalsOverride) +
+      totalRightFootGoals - num(player.rightFootGoalsSnapshot);
+  }
 }
 
 if (player?.leftFootGoalsOverride != null) {
-  totalLeftFootGoals = num(player.leftFootGoalsOverride);
+  if (player.leftFootGoalsSnapshot == null) {
+    player.leftFootGoalsSnapshot = totalLeftFootGoals;
+  } else {
+    totalLeftFootGoals =
+      num(player.leftFootGoalsOverride) +
+      totalLeftFootGoals - num(player.leftFootGoalsSnapshot);
+  }
 }
 
 if (player?.headedGoalsOverride != null) {
-  totalHeadedGoals = num(player.headedGoalsOverride);
+  if (player.headedGoalsSnapshot == null) {
+    player.headedGoalsSnapshot = totalHeadedGoals;
+  } else {
+    totalHeadedGoals =
+      num(player.headedGoalsOverride) +
+      totalHeadedGoals - num(player.headedGoalsSnapshot);
+  }
 }
 
 const hasAppearancesBase =
