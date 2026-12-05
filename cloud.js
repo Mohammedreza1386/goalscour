@@ -496,6 +496,14 @@ leftFootGoalsOverride:
 
 headedGoalsOverride:
   item.headed_goals_override ?? null,
+          rightFootGoalsSnapshot:
+  item.right_foot_goals_snapshot ?? null,
+
+leftFootGoalsSnapshot:
+  item.left_foot_goals_snapshot ?? null,
+
+headedGoalsSnapshot:
+  item.headed_goals_snapshot ?? null,
           photo: item.photo || ""
         })),
 
