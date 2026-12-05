@@ -1312,14 +1312,22 @@ function editPlayer(playerId) {
   player.appearancesBase !== undefined
     ? getStats(player.id).appearances
     : player.appearancesOverride ?? "";
-  document.getElementById("playerRightFootOverride").value =
-  player.rightFootGoalsOverride ?? "";
+  const currentBreakdown = getStats(player.id);
+
+document.getElementById("playerRightFootOverride").value =
+  player.rightFootGoalsOverride == null
+    ? ""
+    : currentBreakdown.totalRightFootGoals;
 
 document.getElementById("playerLeftFootOverride").value =
-  player.leftFootGoalsOverride ?? "";
+  player.leftFootGoalsOverride == null
+    ? ""
+    : currentBreakdown.totalLeftFootGoals;
 
 document.getElementById("playerHeadedOverride").value =
-  player.headedGoalsOverride ?? "";
+  player.headedGoalsOverride == null
+    ? ""
+    : currentBreakdown.totalHeadedGoals;
   selectedPhoto = "";
 
   const preview = document.getElementById("photoPreview");
