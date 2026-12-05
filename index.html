@@ -917,6 +917,17 @@ const automaticAppearances =
 const player = players.find(
   p => String(p.id) === String(playerId)
 );
+  if (player?.rightFootGoalsOverride != null) {
+  totalRightFootGoals = num(player.rightFootGoalsOverride);
+}
+
+if (player?.leftFootGoalsOverride != null) {
+  totalLeftFootGoals = num(player.leftFootGoalsOverride);
+}
+
+if (player?.headedGoalsOverride != null) {
+  totalHeadedGoals = num(player.headedGoalsOverride);
+}
 
 const hasAppearancesBase =
   player?.appearancesBase !== null &&
