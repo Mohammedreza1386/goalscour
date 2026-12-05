@@ -637,6 +637,20 @@ headed_goals_override:
   item.headedGoalsOverride == null || item.headedGoalsOverride === ""
     ? null
     : Number(item.headedGoalsOverride),
+          right_foot_goals_snapshot:
+  item.rightFootGoalsSnapshot == null || item.rightFootGoalsSnapshot === ""
+    ? null
+    : Number(item.rightFootGoalsSnapshot),
+
+left_foot_goals_snapshot:
+  item.leftFootGoalsSnapshot == null || item.leftFootGoalsSnapshot === ""
+    ? null
+    : Number(item.leftFootGoalsSnapshot),
+
+headed_goals_snapshot:
+  item.headedGoalsSnapshot == null || item.headedGoalsSnapshot === ""
+    ? null
+    : Number(item.headedGoalsSnapshot),
           photo: item.photo || "",
           updated_at: new Date().toISOString()
         }))
