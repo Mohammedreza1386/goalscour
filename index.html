@@ -433,8 +433,22 @@ html.gc-public-view nav button[data-tab="match-ratings"] {
   step="1"
   placeholder="خالی بماند = محاسبه خودکار"
 >
-      <label>عکس بازیکن</label>
-      <input id="playerPhoto" type="file" accept="image/*">
+      <div style="margin:15px 0;padding:14px;border:1px solid rgba(185,242,124,.25);border-radius:12px">
+  <h3 style="color:#b9f27c">اصلاح دستی تفکیک گل‌ها</h3>
+  <p class="muted">برای محاسبه خودکار هر بخش، فیلد مربوطه را خالی بگذار.</p>
+
+  <label>گل با پای راست</label>
+  <input id="playerRightFootOverride" type="number" min="0" max="100000" step="1" placeholder="محاسبه خودکار">
+
+  <label>گل با پای چپ</label>
+  <input id="playerLeftFootOverride" type="number" min="0" max="100000" step="1" placeholder="محاسبه خودکار">
+
+  <label>گل با ضربه سر</label>
+  <input id="playerHeadedOverride" type="number" min="0" max="100000" step="1" placeholder="محاسبه خودکار">
+</div>
+
+<label>عکس بازیکن</label>
+<input id="playerPhoto" type="file" accept="image/*">
       <img id="photoPreview" class="photo-preview" alt="پیش‌نمایش عکس">
       <button class="primary" type="submit" id="playerSubmit">افزودن بازیکن</button>
       <button class="secondary" type="button" id="cancelEdit" style="display:none;width:100%;margin-top:8px">لغو ویرایش</button>
