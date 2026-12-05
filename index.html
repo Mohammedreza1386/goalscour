@@ -919,32 +919,32 @@ const player = players.find(
 );
   if (player?.rightFootGoalsOverride != null) {
   if (player.rightFootGoalsSnapshot == null) {
-    player.rightFootGoalsSnapshot = totalRightFootGoals;
-  } else {
-    totalRightFootGoals =
-      num(player.rightFootGoalsOverride) +
-      totalRightFootGoals - num(player.rightFootGoalsSnapshot);
+    player.rightFootGoalsSnapshot = officialRightFootGoals + unofficialRightFootGoals;
   }
+  totalRightFootGoals =
+    num(player.rightFootGoalsOverride) +
+    officialRightFootGoals + unofficialRightFootGoals -
+    num(player.rightFootGoalsSnapshot);
 }
 
 if (player?.leftFootGoalsOverride != null) {
   if (player.leftFootGoalsSnapshot == null) {
-    player.leftFootGoalsSnapshot = totalLeftFootGoals;
-  } else {
-    totalLeftFootGoals =
-      num(player.leftFootGoalsOverride) +
-      totalLeftFootGoals - num(player.leftFootGoalsSnapshot);
+    player.leftFootGoalsSnapshot = officialLeftFootGoals + unofficialLeftFootGoals;
   }
+  totalLeftFootGoals =
+    num(player.leftFootGoalsOverride) +
+    officialLeftFootGoals + unofficialLeftFootGoals -
+    num(player.leftFootGoalsSnapshot);
 }
 
 if (player?.headedGoalsOverride != null) {
   if (player.headedGoalsSnapshot == null) {
-    player.headedGoalsSnapshot = totalHeadedGoals;
-  } else {
-    totalHeadedGoals =
-      num(player.headedGoalsOverride) +
-      totalHeadedGoals - num(player.headedGoalsSnapshot);
+    player.headedGoalsSnapshot = officialHeadedGoals + unofficialHeadedGoals;
   }
+  totalHeadedGoals =
+    num(player.headedGoalsOverride) +
+    officialHeadedGoals + unofficialHeadedGoals -
+    num(player.headedGoalsSnapshot);
 }
 
 const hasAppearancesBase =
