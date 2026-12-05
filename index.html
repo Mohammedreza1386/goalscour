@@ -1270,6 +1270,14 @@ function editPlayer(playerId) {
   player.appearancesBase !== undefined
     ? getStats(player.id).appearances
     : player.appearancesOverride ?? "";
+  document.getElementById("playerRightFootOverride").value =
+  player.rightFootGoalsOverride ?? "";
+
+document.getElementById("playerLeftFootOverride").value =
+  player.leftFootGoalsOverride ?? "";
+
+document.getElementById("playerHeadedOverride").value =
+  player.headedGoalsOverride ?? "";
   selectedPhoto = "";
 
   const preview = document.getElementById("photoPreview");
