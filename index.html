@@ -1170,8 +1170,29 @@ const appearancesValue = document.getElementById("playerAppearancesOverride").va
 const manualAppearances =
   appearancesValue === "" ? null : Number(appearancesValue);
 
+const rightValue = document.getElementById("playerRightFootOverride").value.trim();
+const leftValue = document.getElementById("playerLeftFootOverride").value.trim();
+const headedValue = document.getElementById("playerHeadedOverride").value.trim();
+
+const manualRight = rightValue === "" ? null : Number(rightValue);
+const manualLeft = leftValue === "" ? null : Number(leftValue);
+const manualHeaded = headedValue === "" ? null : Number(headedValue);
+
 const editId = document.getElementById("editPlayerId").value;
 
+for (const [label, value] of [
+  ["گل با پای راست", manualRight],
+  ["گل با پای چپ", manualLeft],
+  ["گل با ضربه سر", manualHeaded]
+]) {
+  if (
+    value !== null &&
+    (!Number.isInteger(value) || value < 0 || value > 100000)
+  ) {
+    alert(label + " باید عدد صحیح و غیرمنفی باشد.");
+    return;
+  }
+}
 if (
   manualAppearances !== null &&
   (
